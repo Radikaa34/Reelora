@@ -1426,6 +1426,64 @@ footer.reelora-footer {
   background: rgba(190, 130, 255, 0.08);
 }
 
+
+/* ========================================
+   SIGNUP ERROR NOTIFICATION
+======================================== */
+
+.signup-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 8px 0;
+  padding: 14px 16px;
+
+  border: 1px solid rgba(255, 107, 145, 0.4);
+  border-left: 4px solid #ff6b91;
+  border-radius: 14px;
+
+  background: rgba(255, 107, 145, 0.10);
+  color: #ffb4c8;
+
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.6;
+
+  box-shadow: 0 6px 20px rgba(255, 70, 120, 0.08);
+
+  animation: signupErrorAppear 0.3s ease-out;
+}
+
+@keyframes signupErrorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.signup-error p {
+  margin: 0;
+}
+
 .google-g {
   font-family: Arial, sans-serif;
   font-size: 1.4rem;
@@ -2329,10 +2387,96 @@ body {
   min-height: 100%;
 }
 
+
+
+
+/* =================================
+   REELORA HOMEPAGE NAVIGATION
+================================= */
+
 body {
-  background: #080611;
+  background: #faf6fc;
+  color: #30263c;
+  font-family: var(--font-manrope), sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 82px;
+  padding: 14px 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(103, 65, 128, 0.12);
+  background: #faf6fc;
+}
+
+.brand-logo {
+  color: #382442 !important;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-decoration: none !important;
+  transition: color 0.3s ease;
+}
+
+.brand-logo span {
+  color: #c084fc;
+}
+
+.brand-logo:hover {
+  color: #a855c9 !important;
+}
+
+.login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 11px 26px;
+  border: 1px solid #c9a5e8;
+  border-radius: 50px;
+  background: linear-gradient(
+    110deg,
+    #d8b9f1,
+    #edc5e0
+  );
+  color: #382442 !important;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  box-shadow: 0 5px 18px rgba(145, 91, 180, 0.15);
+  transition: all 0.3s ease;
+}
+
+.login-link:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    110deg,
+    #c9a0ed,
+    #e9a9d0
+  );
+  box-shadow: 0 9px 25px rgba(145, 91, 180, 0.25);
+}
+
+.login-link span {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    min-height: 68px;
+  }
+
+  .brand-logo {
+    font-size: 1.5rem;
+  }
+
+  .login-link {
+    min-height: 42px;
+    padding: 9px 19px;
+    font-size: 0.85rem;
+  }
 }

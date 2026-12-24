@@ -438,18 +438,6 @@ export default function AnimePage() {
           </button>
         </nav>
 
-        <div className={styles.headerSearch}>
-          <span>⌕</span>
-          <input
-            value={search}
-            onChange={(event) =>
-              setSearch(event.target.value)
-            }
-            placeholder="Search anime..."
-            aria-label="Search anime"
-          />
-        </div>
-
         <div className={styles.account}>
           {(
             user?.displayName?.slice(0, 1) ||
@@ -527,6 +515,22 @@ export default function AnimePage() {
           <span className={styles.heroDots}>● ○ ○ ○ ○</span>
         </div>
       </section>
+
+      {/* Anime search */}
+<div className={styles.animeSearch}>
+  <span>⌕</span>
+  <input
+    value={search}
+    onChange={(event) => setSearch(event.target.value)}
+    placeholder="Search for an anime, a story, a feeling..."
+    aria-label="Search anime"
+  />
+  {search && (
+    <button onClick={() => setSearch("")} aria-label="Clear search">
+      ×
+    </button>
+  )}
+</div>
 
       {/* Mood discovery */}
       <section className={styles.section}>

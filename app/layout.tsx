@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import {Manrope} from "next/font/google";
+import { PortalTransitionProvider } from "./components/animations/PortalTransition";
 
 const manrope=Manrope({
   subsets:["latin"],
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className={manrope.className}>{children}</body>
+      <body className={manrope.className}>
+        <PortalTransitionProvider>{children}</PortalTransitionProvider>
+      </body>
     </html>
   );
 }

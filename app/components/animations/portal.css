@@ -1,0 +1,75 @@
+/* Reelora – Purple Portal Transition (supporting CSS) */
+
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: all; /* blocks every click while the transition runs */
+  cursor: progress;
+  touch-action: none;
+  contain: strict;
+}
+
+/* Darkening + deep-violet "inside the portal" backdrop */
+.portal-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(88, 28, 200, 0.55) 0%, rgba(30, 8, 70, 0.85) 38%, #07010f 80%),
+    #07010f;
+  will-change: opacity;
+}
+
+/* Soft violet light spilling onto the page around the portal */
+.portal-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(168, 85, 247, 0.55) 0%,
+    rgba(124, 58, 237, 0.28) 28%,
+    rgba(76, 29, 149, 0.1) 52%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+
+.portal-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  will-change: filter, transform;
+}
+
+.portal-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cinematic edge vignette */
+.portal-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 0, 14, 0.75) 100%);
+  pointer-events: none;
+}
+
+/* Brief purple light flash at the moment of entering */
+.portal-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff 0%, #e9d5ff 18%, #a855f7 55%, #5b21b6 100%);
+  will-change: opacity;
+}
+
+/* Reduced-motion: a calm violet fade, no WebGL */
+.portal-overlay--reduced .portal-backdrop {
+  background: radial-gradient(circle at 50% 50%, #3b0f7a 0%, #0b0218 100%);
+}

@@ -1,8 +1,7 @@
-
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   signInWithEmailAndPassword,
@@ -20,6 +19,7 @@ import {
   Clapperboard,
 } from "lucide-react";
 import { auth, googleProvider } from "../lib/firebase";
+import { usePortalTransition } from "../components/animations/PortalTransition";
 
 function getLoginError(code: string): string {
   switch (code) {
@@ -46,6 +46,8 @@ function getLoginError(code: string): string {
 
 export default function LoginPage() {
   const router = useRouter();
+  const { start: startPortal, preload: preloadPortal } = usePortalTransition();
+  const submitLock = useRef(false);
 
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -54,8 +56,14 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Warm up the portal's 3D chunk so the animation starts instantly after login
+  useEffect(() => {
+    preloadPortal();
+  }, [preloadPortal]);
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitLock.current) return;
     setError("");
 
     if (!email.trim() || !password) {
@@ -63,6 +71,7 @@ export default function LoginPage() {
       return;
     }
 
+    submitLock.current = true;
     setLoading(true);
 
     try {
@@ -72,7 +81,10 @@ export default function LoginPage() {
       );
 
       await signInWithEmailAndPassword(auth, email.trim(), password);
-      router.replace("/dashboard");
+
+      // Auth succeeded: play the portal, which navigates to the dashboard
+      // mid-animation. The form stays locked until this page unmounts.
+      if (!startPortal("/dashboard")) router.replace("/dashboard");
     } catch (err: unknown) {
       const code =
         typeof err === "object" && err !== null && "code" in err
@@ -80,12 +92,14 @@ export default function LoginPage() {
           : "";
 
       setError(getLoginError(code));
-    } finally {
+      submitLock.current = false;
       setLoading(false);
     }
   }
 
   async function handleGoogleLogin() {
+    if (submitLock.current) return;
+    submitLock.current = true;
     setError("");
     setLoading(true);
 
@@ -96,7 +110,9 @@ export default function LoginPage() {
       );
 
       await signInWithPopup(auth, googleProvider);
-      router.replace("/");
+
+      // Same destination as before ("/"), now entered through the portal.
+      if (!startPortal("/")) router.replace("/");
     } catch (err: unknown) {
       const code =
         typeof err === "object" && err !== null && "code" in err
@@ -104,7 +120,7 @@ export default function LoginPage() {
           : "";
 
       setError(getLoginError(code));
-    } finally {
+      submitLock.current = false;
       setLoading(false);
     }
   }

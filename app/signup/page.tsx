@@ -436,9 +436,10 @@ console.log("COUNTRY VALID:", country);
               </label>
 
               {error && (
-                <p className="signup-error" role="alert">
-                  {error}
-                </p>
+                <div className="signup-error" role="alert">
+                  <span className="signup-error-icon">!</span>
+                  <p>{error}</p>
+                </div>
               )}
 
               <button

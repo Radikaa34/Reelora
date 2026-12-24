@@ -903,3 +903,523 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   REELORA SHARED VISUAL SYSTEM
+   Movies-inspired Anime styling
+========================================= */
+
+.page {
+  --bg: #080711;
+  --panel: #15111f;
+  --line: rgba(194, 159, 255, 0.16);
+  --muted: #a69bad;
+  --text: #f8f5ff;
+  --purple: #b99bdf;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(104, 70, 143, 0.12),
+      transparent 38%
+    ),
+    var(--bg);
+}
+
+/* Navigation */
+
+.topbar {
+  width: min(1440px, 94%);
+  min-height: 76px;
+  margin: 0 auto;
+  gap: 26px;
+  border-bottom-color: var(--line);
+  background: rgba(12, 9, 19, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brand span {
+  color: var(--purple);
+}
+
+.nav {
+  gap: 24px;
+}
+
+.nav button {
+  position: relative;
+  padding: 10px 0;
+  border-radius: 0;
+  color: #aaa0b8;
+  font-size: 0.82rem;
+  transition: color 0.25s ease;
+}
+
+.nav button:hover,
+.nav .activeNav {
+  background: transparent;
+  color: #e0cafa;
+}
+
+.nav .activeNav::after {
+  position: absolute;
+  right: 0;
+  bottom: -18px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--purple);
+  content: "";
+}
+
+.headerSearch {
+  border-radius: 10px;
+  background: rgba(25, 19, 34, 0.85);
+}
+
+/* Featured hero */
+
+.hero {
+  width: min(1440px, 94%);
+  min-height: 360px;
+  margin: 25px auto 0;
+  border-color: rgba(210, 181, 239, 0.16);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      rgba(121, 83, 159, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(120deg, #1b1426, #100c18 75%);
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.22);
+}
+
+.heroContent {
+  max-width: 650px;
+  padding: 42px 6%;
+}
+
+.eyebrow,
+.kicker {
+  color: var(--purple);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.heroMeta {
+  color: #d6c8df;
+  font-size: 0.83rem;
+}
+
+.heroContent p {
+  color: #c4bacb;
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.primaryButton {
+  border: 1px solid var(--purple);
+  background: #c9ade9;
+  color: #170e22;
+  box-shadow: none;
+}
+
+.secondaryButton {
+  border-color: rgba(228, 208, 246, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.heroFoot {
+  color: rgba(224, 208, 237, 0.55);
+}
+
+/* Section headings */
+
+.section {
+  width: min(1320px, 90%);
+  max-width: none;
+  margin: 0 auto 55px;
+}
+
+.sectionHeading {
+  margin-bottom: 20px;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.sectionHeading .eyebrow {
+  color: var(--purple);
+}
+
+/* Mood cards */
+
+.moodGrid {
+  gap: 13px;
+}
+
+.moodCard {
+  position: relative;
+  min-height: 105px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  border-color: rgba(192, 158, 222, 0.14);
+  border-radius: 15px;
+  background: #15111f;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.moodCard::before {
+  position: absolute;
+  right: -35px;
+  bottom: -45px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(185, 155, 223, 0.15);
+  filter: blur(3px);
+  content: "";
+  transition: transform 0.3s ease;
+}
+
+.moodCard:hover::before,
+.moodSelected::before {
+  transform: scale(1.5);
+}
+
+.moodCard:hover,
+.moodSelected {
+  transform: translateY(-3px);
+  border-color: rgba(185, 155, 223, 0.55);
+  background: #21182d;
+}
+
+.moodIcon {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  display: block;
+  border-radius: 0;
+  background: transparent;
+  color: #d8c4f0;
+  font-size: 1.3rem;
+}
+
+.moodName {
+  position: relative;
+  z-index: 1;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.moodDescription {
+  display: none;
+}
+
+/* Filters */
+
+.filters {
+  border-radius: 12px;
+  background: rgba(25, 19, 34, 0.85);
+}
+
+.filters select,
+.filters input {
+  border-radius: 9px;
+}
+
+/* Catalogue tabs */
+
+.tabs {
+  gap: 25px;
+  margin: 23px 0 27px;
+  padding-bottom: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button {
+  position: relative;
+  padding: 0 0 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #93869e;
+  font-size: 0.79rem;
+  transition: color 0.25s ease;
+}
+
+.tabs button:hover,
+.tabs .activeTab {
+  border-color: transparent;
+  background: transparent;
+  color: #e2cafa;
+}
+
+.tabs .activeTab::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #c3a0e3;
+  box-shadow: 0 0 10px rgba(195, 160, 227, 0.4);
+  content: "";
+}
+
+/* Anime cards */
+
+.animeGrid {
+  gap: 28px 17px;
+}
+
+.animeCard {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: transform 0.25s ease;
+}
+
+.animeCard:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.posterButton {
+  aspect-ratio: 2 / 3;
+  border-radius: 15px;
+  background: #241a2d;
+}
+
+.posterButton img {
+  border: 1px solid rgba(205, 180, 231, 0.12);
+  border-radius: 15px;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.animeCard:hover .posterButton img {
+  transform: scale(1.045);
+}
+
+.posterButton::after {
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(8, 6, 15, 0.5),
+    transparent 55%
+  );
+}
+
+.posterScore {
+  top: 9px;
+  bottom: auto;
+  left: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  backdrop-filter: blur(8px);
+}
+
+.posterPlus {
+  border-radius: 9px;
+}
+
+.cardBody {
+  padding: 11px 0 0;
+}
+
+.titleButton {
+  min-height: auto;
+  color: #eee6f4;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cardBody p {
+  min-height: auto;
+  margin: 5px 0 10px;
+  color: #96899f;
+  font-size: 0.72rem;
+}
+
+.cardFooter {
+  color: #aa9ab7;
+  font-size: 0.72rem;
+}
+
+.cardFooter button {
+  border-radius: 9px;
+  background: transparent;
+  font-size: 0.72rem;
+}
+
+/* Information panel */
+
+.streamingNote {
+  width: min(1320px, 90%);
+  max-width: none;
+  border-radius: 15px;
+  background: rgba(25, 19, 34, 0.75);
+}
+
+/* Footer */
+
+.footer {
+  width: min(1320px, 90%);
+  margin: 0 auto;
+  color: #85788f;
+}
+
+/* Detail modal */
+
+.detailModal {
+  border-color: rgba(204, 173, 228, 0.2);
+  border-radius: 22px;
+  background: #191321;
+}
+
+.detailHero h2 {
+  font-weight: 500;
+}
+
+.detailColumns h3 {
+  font-weight: 500;
+}
+
+.detailAside {
+  background: rgba(25, 19, 34, 0.85);
+}
+
+/* Responsive */
+
+@media (max-width: 1150px) {
+  .nav {
+    gap: 15px;
+  }
+
+  .nav button {
+    padding: 9px 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .topbar {
+    width: 94%;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .hero {
+    width: 94%;
+  }
+
+  .section,
+  .streamingNote,
+  .footer {
+    width: 90%;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    min-height: 380px;
+    margin-top: 16px;
+    border-radius: 17px;
+  }
+
+  .heroContent {
+    padding: 28px 7% 60px;
+  }
+
+  .moodCard {
+    min-height: 90px;
+    padding: 12px;
+  }
+
+  .animeGrid {
+    gap: 25px 13px;
+  }
+
+  .cardBody {
+    padding: 9px 0 0;
+  }
+}
+.animeSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 45px;
+  padding: 15px 20px;
+  border: 1px solid rgba(194, 159, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(21, 17, 34, 0.88);
+  color: #c5a5ff;
+}
+
+.animeSearch input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.animeSearch input::placeholder {
+  color: #8f829f;
+}
+
+.animeSearch button {
+  border: none;
+  background: transparent;
+  color: #c5a5ff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
