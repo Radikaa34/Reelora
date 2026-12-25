@@ -1331,3 +1331,99 @@
 .movies-profile:hover {
   transform: scale(1.08);
 }
+
+/* MOVIE CAST */
+
+.movie-cast-section {
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(205, 180, 255, 0.15);
+}
+
+.movie-cast-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.movie-cast-heading h3 {
+  color: #f8f4ff;
+  font-size: 25px;
+  margin-top: 7px;
+}
+
+.movie-cast-heading > span {
+  color: #a99bbd;
+  font-size: 12px;
+}
+
+.movie-cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 18px;
+}
+
+.movie-cast-card {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.movie-cast-card:hover {
+  transform: translateY(-5px);
+}
+
+.movie-cast-card img,
+.cast-avatar-fallback {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border-radius: 13px;
+  background: #21182e;
+}
+
+.cast-avatar-fallback {
+  display: grid;
+  place-items: center;
+  color: #d7baff;
+  font-size: 38px;
+}
+
+.movie-cast-info {
+  padding-top: 10px;
+}
+
+.movie-cast-info h4 {
+  color: #f5efff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.movie-cast-info p {
+  color: #a99bbd;
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.cast-message {
+  color: #b5a9c6;
+  font-size: 13px;
+  padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+  .movie-cast-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .movie-cast-heading h3 {
+    font-size: 21px;
+  }
+}

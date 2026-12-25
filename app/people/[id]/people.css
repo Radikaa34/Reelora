@@ -1,0 +1,355 @@
+.person-page {
+  min-height: 100vh;
+  background: #080711;
+  color: #f8f5ff;
+  padding: 0 6%;
+  font-family: inherit;
+}
+
+.person-nav {
+  height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(194, 159, 255, 0.14);
+}
+
+.person-logo,
+.person-footer {
+  color: #f8f5ff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.person-logo span,
+.person-footer span {
+  color: #bd91ff;
+}
+
+.person-nav > div {
+  display: flex;
+  gap: 30px;
+}
+
+.person-nav > div a {
+  color: #aaa0bb;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.person-nav > div a:hover {
+  color: #d7baff;
+}
+
+.person-profile-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(205, 180, 255, 0.3);
+  border-radius: 50%;
+  color: #e6d6ff;
+  text-decoration: none;
+}
+
+.person-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 330px) 1fr;
+  align-items: center;
+  gap: 65px;
+  padding: 65px 0 80px;
+}
+
+.person-hero-image img,
+.person-image-fallback {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.4);
+}
+
+.person-image-fallback {
+  display: grid;
+  place-items: center;
+  background: #20152f;
+  color: #d6b7ff;
+  font-size: 90px;
+}
+
+.person-eyebrow {
+  color: #bd91ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.person-details h1 {
+  margin: 17px 0 10px;
+  font-size: clamp(35px, 5vw, 62px);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.person-profession {
+  color: #c2a8e9;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.person-meta {
+  color: #c3b9d1;
+  font-size: 13px;
+  margin: 9px 0;
+}
+
+.person-meta span {
+  color: #897d9c;
+  margin-right: 8px;
+}
+
+.person-biography {
+  max-width: 700px;
+  margin-top: 27px;
+  color: #b6acc5;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.person-filmography {
+  padding: 35px 0 90px;
+  border-top: 1px solid rgba(194, 159, 255, 0.14);
+}
+
+.person-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.person-section-heading h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin-top: 10px;
+}
+
+.person-section-heading h2 span {
+  color: #c5a1f4;
+}
+
+.person-section-heading > p {
+  color: #9f93af;
+  font-size: 12px;
+}
+
+.person-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px 18px;
+}
+
+.person-movie-card {
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.person-movie-card:hover {
+  transform: translateY(-6px);
+}
+
+.person-movie-card > img,
+.person-poster-fallback {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #21182e;
+}
+
+.person-poster-fallback {
+  display: grid;
+  place-items: center;
+  color: #c6a7ed;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.person-movie-info {
+  padding-top: 12px;
+}
+
+.person-movie-info h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f2ebff;
+}
+
+.person-movie-info p {
+  color: #988ba9;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.person-movie-info .person-character {
+  color: #bda0e5;
+}
+
+.person-movie-info span {
+  display: inline-block;
+  color: #e5c68c;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.person-empty {
+  color: #aaa0bb;
+  padding: 30px 0;
+}
+
+.person-footer {
+  border-top: 1px solid rgba(194, 159, 255, 0.14);
+  padding: 30px 0;
+  font-size: 16px;
+}
+
+.person-footer p {
+  color: #8e829e;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.person-loading,
+.person-error {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  color: #c9b9df;
+}
+
+.person-loader {
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(189, 145, 255, 0.2);
+  border-top-color: #bd91ff;
+  border-radius: 50%;
+  animation: person-spin 0.8s linear infinite;
+}
+
+@keyframes person-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.person-error a {
+  color: #c7a3f6;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .person-movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .person-hero {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .person-page {
+    padding: 0 5%;
+  }
+
+  .person-nav {
+    height: 68px;
+  }
+
+  .person-nav > div {
+    gap: 12px;
+  }
+
+  .person-nav > div a {
+    font-size: 10px;
+  }
+
+  .person-logo {
+    font-size: 16px;
+  }
+
+  .person-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 35px 0 55px;
+  }
+
+  .person-hero-image {
+    max-width: 240px;
+  }
+
+  .person-details h1 {
+    font-size: 38px;
+  }
+
+  .person-movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+}
+
+
+/* WATCH STATUS CONTROL */
+
+.person-watch-status {
+  width: 100%;
+  margin-top: 13px;
+  padding: 10px 11px;
+  border: 1px solid rgba(190, 155, 255, 0.28);
+  border-radius: 9px;
+  background: rgba(30, 22, 45, 0.95);
+  color: #e9ddff;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.person-watch-status:hover,
+.person-watch-status:focus {
+  border-color: #bd98ff;
+  background: rgba(49, 34, 70, 0.98);
+}
+
+.person-watch-status option {
+  background: #191322;
+  color: #f8f5ff;
+}
+
+.person-watch-status:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.person-saving {
+  margin-top: 6px;
+  color: #c6a8ff;
+  font-size: 10px;
+}
+
+.person-watchlist-error {
+  color: #ff9baf;
+  font-size: 13px;
+  margin-bottom: 16px;
+}

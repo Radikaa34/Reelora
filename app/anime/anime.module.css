@@ -1423,3 +1423,123 @@
   font-size: 1.3rem;
   cursor: pointer;
 }
+
+/* ==============================
+   ANIME WRITERS
+============================== */
+
+.writersSection {
+  margin-top: 32px;
+}
+
+.writersHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.writersHeading h3 {
+  margin: 0;
+}
+
+.writersHeading > span {
+  color: #b99bdf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.writersMessage {
+  color: #a9a0bb;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.writersList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.writerCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border: 1px solid rgba(195, 164, 255, 0.15);
+  border-radius: 12px;
+  color: #f8f5ff;
+  background: rgba(28, 21, 42, 0.7);
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.writerCard:hover {
+  background: rgba(65, 46, 91, 0.65);
+  border-color: rgba(195, 164, 255, 0.45);
+  transform: translateY(-3px);
+}
+
+.writerImage,
+.writerImageFallback {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #302044;
+}
+
+.writerImageFallback {
+  display: grid;
+  place-items: center;
+  color: #decaff;
+  font-size: 18px;
+}
+
+.writerInfo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.writerName {
+  overflow: hidden;
+  color: #f5efff;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.writerRole {
+  overflow: hidden;
+  color: #a99abb;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.writerArrow {
+  color: #c5a5f4;
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.writerCard:hover .writerArrow {
+  transform: translate(3px, -3px);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .writersList {
+    grid-template-columns: 1fr;
+  }
+}

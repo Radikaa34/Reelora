@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import dynamic from "next/dynamic";
 import "./movies.css";
+import ReeloraNavbar from "../components/ReeloraNavbar";
+import Link from "next/link";
 
 const MovieScene = dynamic(() => import("./MovieScene"), {
   ssr: false,
@@ -29,6 +31,14 @@ type MovieResponse = {
   page: number;
   totalPages: number;
   totalResults: number;
+};
+
+type CastMember = {
+  id: number;
+  name: string;
+  character: string;
+  profile: string | null;
+  order: number;
 };
 
 const categories = [
@@ -83,8 +93,70 @@ export default function MoviesPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
+  // Movie cast
+  const [cast, setCast] = useState<CastMember[]>([]);
+  const [castLoading, setCastLoading] = useState(false);
+  const [castError, setCastError] = useState("");
+
   const heroRef = useRef<HTMLElement | null>(null);
 
+  // Open a movie and add its ID to browser history.
+  function openMovie(movie: Movie) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("movie", String(movie.id));
+
+    window.history.pushState(
+      { reeloraModal: "movie" },
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    );
+
+    setSelectedMovie(movie);
+  }
+
+  // Close the movie modal and remove its URL parameter.
+  function closeMovie() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("movie");
+
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    );
+
+    setSelectedMovie(null);
+  }
+
+  // Restore the selected movie when returning with browser Back.
+  useEffect(() => {
+    function restoreMovie() {
+      const movieId = Number(
+        new URLSearchParams(window.location.search).get("movie")
+      );
+
+      if (!movieId) {
+        setSelectedMovie(null);
+        return;
+      }
+
+      const movie = movies.find((item) => item.id === movieId);
+
+      if (movie) {
+        setSelectedMovie(movie);
+      }
+    }
+
+    restoreMovie();
+
+    window.addEventListener("popstate", restoreMovie);
+
+    return () => {
+      window.removeEventListener("popstate", restoreMovie);
+    };
+  }, [movies]);
+
+  // Fetch movies
   useEffect(() => {
     const controller = new AbortController();
 
@@ -131,7 +203,53 @@ export default function MoviesPage() {
     };
   }, [category, search, activeGenre, page]);
 
-  // Reveal the hero content after the curtain animation.
+  // Fetch cast whenever a movie is selected
+  useEffect(() => {
+    const movieId = selectedMovie?.id;
+
+    if (!movieId) {
+      setCast([]);
+      setCastError("");
+      setCastLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function fetchCast() {
+      setCastLoading(true);
+      setCastError("");
+      setCast([]);
+
+      try {
+        const response = await fetch(
+          `/api/movies/${movieId}/credits`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load the cast.");
+        }
+
+        const data = await response.json();
+        setCast(data.cast || []);
+      } catch (err) {
+        if (err instanceof Error && err.name !== "AbortError") {
+          setCastError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setCastLoading(false);
+        }
+      }
+    }
+
+    fetchCast();
+
+    return () => controller.abort();
+  }, [selectedMovie?.id]);
+
+  // Reveal the hero content after the curtain animation
   useEffect(() => {
     if (!movies.length || !heroRef.current) return;
 
@@ -172,7 +290,7 @@ export default function MoviesPage() {
     return () => context.revert();
   }, [movies.length, movies[0]?.id]);
 
-  // Animate the movie cards when the displayed collection changes.
+  // Animate movie cards
   useEffect(() => {
     if (loading || !movies.length) return;
 
@@ -227,25 +345,7 @@ export default function MoviesPage() {
 
   return (
     <main className="movies-page">
-      <nav className="movies-nav">
-        <a href="/dashboard" className="movies-logo">
-          REELORA<span>.</span>
-        </a>
-
-        <div className="movies-nav-links">
-          <a href="/dashboard">Home</a>
-          <a href="/anime">Anime</a>
-          <a href="/movies" className="nav-active">
-            Movies
-          </a>
-          <a href="/dramas">Dramas</a>
-          <a href="/series">Series</a>
-        </div>
-
-       <a href="/profile" className="movies-profile" aria-label="Profile">
-  R
-</a>
-      </nav>
+      <ReeloraNavbar />
 
       <section className="movies-hero" ref={heroRef}>
         {featuredMovie?.backdrop && (
@@ -280,6 +380,7 @@ export default function MoviesPage() {
                 <span>{featuredMovie.year}</span>
                 <span className="meta-dot">•</span>
                 <span>★ {featuredMovie.rating.toFixed(1)}</span>
+
                 {featuredMovie.genres.slice(0, 2).map((id) => (
                   <span key={id} className="hero-genre">
                     {genreNames[id] || "Movie"}
@@ -295,7 +396,7 @@ export default function MoviesPage() {
               <div className="hero-actions">
                 <button
                   className="primary-button"
-                  onClick={() => setSelectedMovie(featuredMovie)}
+                  onClick={() => openMovie(featuredMovie)}
                 >
                   <span>▶</span> Explore movie
                 </button>
@@ -327,9 +428,11 @@ export default function MoviesPage() {
             >
               ‹
             </button>
+
             <span>
               {featuredIndex + 1} / {movies.length}
             </span>
+
             <button
               onClick={() => changeFeatured(1)}
               aria-label="Next featured movie"
@@ -358,6 +461,7 @@ export default function MoviesPage() {
 
         <div className="movie-search">
           <span className="search-symbol">⌕</span>
+
           <input
             type="search"
             placeholder="Search for a movie, a story, a feeling..."
@@ -408,6 +512,7 @@ export default function MoviesPage() {
         <div className="catalog-heading">
           <div>
             <p className="section-eyebrow">CURATED FOR YOUR SCREEN</p>
+
             <h2>
               {search
                 ? "Search results"
@@ -444,6 +549,7 @@ export default function MoviesPage() {
           <div className="movies-message">
             <h3>No movies found</h3>
             <p>Try another search or choose a different mood.</p>
+
             <button
               onClick={() => {
                 setSearch("");
@@ -460,7 +566,7 @@ export default function MoviesPage() {
               <article className="movie-card" key={movie.id}>
                 <button
                   className="movie-poster-button"
-                  onClick={() => setSelectedMovie(movie)}
+                  onClick={() => openMovie(movie)}
                   aria-label={`View ${movie.title} details`}
                 >
                   <div className="movie-poster">
@@ -539,10 +645,11 @@ export default function MoviesPage() {
         )}
       </section>
 
+      {/* Movie details modal */}
       {selectedMovie && (
         <div
           className="movie-modal-backdrop"
-          onClick={() => setSelectedMovie(null)}
+          onClick={closeMovie}
         >
           <div
             className="movie-modal"
@@ -553,7 +660,7 @@ export default function MoviesPage() {
           >
             <button
               className="modal-close"
-              onClick={() => setSelectedMovie(null)}
+              onClick={closeMovie}
               aria-label="Close details"
             >
               ×
@@ -570,11 +677,13 @@ export default function MoviesPage() {
 
             <div className="modal-content">
               <p className="section-eyebrow">DISCOVER THIS STORY</p>
+
               <h2>{selectedMovie.title}</h2>
 
               <div className="featured-meta">
                 <span>{selectedMovie.year}</span>
                 <span>★ {selectedMovie.rating.toFixed(1)}</span>
+
                 {selectedMovie.genres.map((id) => (
                   <span key={id}>{genreNames[id] || "Movie"}</span>
                 ))}
@@ -583,6 +692,59 @@ export default function MoviesPage() {
               <p className="modal-overview">
                 {selectedMovie.overview || "No description available."}
               </p>
+
+              {/* Movie cast */}
+              <section className="movie-cast-section">
+                <div className="movie-cast-heading">
+                  <div>
+                    <p className="section-eyebrow">
+                      THE PEOPLE BEHIND THE STORY
+                    </p>
+                    <h3>Meet the cast</h3>
+                  </div>
+
+                  <span>{cast.length} cast members</span>
+                </div>
+
+                {castLoading ? (
+                  <p className="cast-message">
+                    Discovering the cast...
+                  </p>
+                ) : castError ? (
+                  <p className="cast-message">{castError}</p>
+                ) : cast.length === 0 ? (
+                  <p className="cast-message">
+                    Cast information isn't available.
+                  </p>
+                ) : (
+                  <div className="movie-cast-grid">
+                    {cast.map((person) => (
+                      <Link
+                        href={`/people/${person.id}?source=movies`}
+                        className="movie-cast-card"
+                        key={person.id}
+                      >
+                        {person.profile ? (
+                          <img
+                            src={person.profile}
+                            alt={person.name}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="cast-avatar-fallback">
+                            {person.name.charAt(0)}
+                          </div>
+                        )}
+
+                        <div className="movie-cast-info">
+                          <h4>{person.name}</h4>
+                          <p>{person.character || "Cast member"}</p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </section>
 
               <button
                 className="primary-button"

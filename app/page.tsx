@@ -3,6 +3,7 @@ import TrendingMovies from "./components/TrendingMovies";
 import TrendingDramas from "./components/TrendingDramas";
 import Footer from "./components/Footer";
 import Link from "next/link";
+import ReeloraNavbar from "./components/ReeloraNavbar";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FAF6FC] px-4 sm:px-6 md:px-10">

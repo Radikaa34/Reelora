@@ -12,7 +12,9 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
+import Link from "next/link";
 
+import ReeloraNavbar from "../components/ReeloraNavbar";
 import { auth, db } from "../lib/firebase";
 import styles from "./anime.module.css";
 
@@ -60,6 +62,15 @@ type WatchStatus =
 
 type SavedAnime = {
   status: WatchStatus;
+};
+
+type Writer = {
+  id: number;
+  name: string;
+  nativeName: string | null;
+  image: string | null;
+  role: string;
+  siteUrl: string | null;
 };
 
 const moods = [
@@ -128,9 +139,7 @@ function plainText(description?: string | null) {
     .trim();
 }
 
-function formatDate(
-  date?: Anime["startDate"],
-) {
+function formatDate(date?: Anime["startDate"]) {
   if (!date?.year) return "Not announced";
 
   const month = date.month
@@ -140,11 +149,7 @@ function formatDate(
       )
     : "";
 
-  return [
-    month,
-    date.day,
-    date.year,
-  ]
+  return [month, date.day, date.year]
     .filter(Boolean)
     .join(" ");
 }
@@ -179,6 +184,11 @@ export default function AnimePage() {
   const [savingId, setSavingId] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+
+  // Writer information
+  const [writers, setWriters] = useState<Writer[]>([]);
+  const [writersLoading, setWritersLoading] = useState(false);
+  const [writersError, setWritersError] = useState("");
 
   // Firebase authentication
   useEffect(() => {
@@ -312,7 +322,7 @@ export default function AnimePage() {
     [activeTab, genre, year, mood, search, page],
   );
 
-  // Debounce search input to avoid making a request per keystroke
+  // Debounce search input
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void loadAnime(true);
@@ -328,7 +338,67 @@ export default function AnimePage() {
     loadAnime,
   ]);
 
-  // Save, change status, or remove anime from the collection
+  // Fetch writers whenever the selected anime changes
+  useEffect(() => {
+    const selectedId = selected?.id;
+
+    if (!selectedId) {
+      setWriters([]);
+      setWritersLoading(false);
+      setWritersError("");
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function fetchWriters() {
+      try {
+        setWriters([]);
+        setWritersLoading(true);
+        setWritersError("");
+
+        const response = await fetch(
+          `/api/anime/${selectedId}/staff`,
+          {
+            signal: controller.signal,
+          },
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Unable to load writers.",
+          );
+        }
+
+        setWriters(data.writers ?? []);
+      } catch (fetchError) {
+        if (
+          fetchError instanceof Error &&
+          fetchError.name === "AbortError"
+        ) {
+          return;
+        }
+
+        setWritersError(
+          fetchError instanceof Error
+            ? fetchError.message
+            : "Could not load writers.",
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setWritersLoading(false);
+        }
+      }
+    }
+
+    void fetchWriters();
+
+    return () => controller.abort();
+  }, [selected?.id]);
+
+  // Save, change status, or remove anime
   const saveAnime = async (
     item: Anime,
     status: WatchStatus,
@@ -409,43 +479,8 @@ export default function AnimePage() {
     <main className={styles.page}>
       <div className={styles.ambient} />
 
-      <header className={styles.topbar}>
-        <button
-          className={styles.brand}
-          onClick={() => router.push("/dashboard")}
-        >
-          REEL<span>O</span>RA
-        </button>
-
-        <nav className={styles.nav}>
-          <button onClick={() => router.push("/dashboard")}>
-            Home
-          </button>
-          <button className={styles.activeNav}>
-            Anime
-          </button>
-          <button onClick={() => router.push("/movies")}>
-            Movies
-          </button>
-          <button onClick={() => router.push("/dramas")}>
-            Dramas
-          </button>
-          <button onClick={() => router.push("/web-series")}>
-            Web Series
-          </button>
-          <button onClick={() => router.push("/comics")}>
-            Comics
-          </button>
-        </nav>
-
-        <div className={styles.account}>
-          {(
-            user?.displayName?.slice(0, 1) ||
-            user?.email?.slice(0, 1) ||
-            "R"
-          ).toUpperCase()}
-        </div>
-      </header>
+      {/* Shared Reelora navigation */}
+      <ReeloraNavbar />
 
       {/* Featured anime */}
       <section
@@ -517,20 +552,23 @@ export default function AnimePage() {
       </section>
 
       {/* Anime search */}
-<div className={styles.animeSearch}>
-  <span>⌕</span>
-  <input
-    value={search}
-    onChange={(event) => setSearch(event.target.value)}
-    placeholder="Search for an anime, a story, a feeling..."
-    aria-label="Search anime"
-  />
-  {search && (
-    <button onClick={() => setSearch("")} aria-label="Clear search">
-      ×
-    </button>
-  )}
-</div>
+      <div className={styles.animeSearch}>
+        <span>⌕</span>
+        <input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search for an anime, a story, a feeling..."
+          aria-label="Search anime"
+        />
+        {search && (
+          <button
+            onClick={() => setSearch("")}
+            aria-label="Clear search"
+          >
+            ×
+          </button>
+        )}
+      </div>
 
       {/* Mood discovery */}
       <section className={styles.section}>
@@ -556,9 +594,9 @@ export default function AnimePage() {
           {moods.map((item) => (
             <button
               key={item.name}
-              onClick={() => setMood(
-                mood === item.name ? "" : item.name,
-              )}
+              onClick={() =>
+                setMood(mood === item.name ? "" : item.name)
+              }
               className={`${styles.moodCard} ${
                 mood === item.name
                   ? styles.moodSelected
@@ -597,7 +635,9 @@ export default function AnimePage() {
 
           <button
             className={styles.filterButton}
-            onClick={() => setShowFilters((value) => !value)}
+            onClick={() =>
+              setShowFilters((value) => !value)
+            }
           >
             ☷ Filters
           </button>
@@ -878,6 +918,74 @@ export default function AnimePage() {
                 <p className={styles.synopsis}>
                   {plainText(selected.description)}
                 </p>
+
+                {/* Anime writers */}
+                <div className={styles.writersSection}>
+                  <div className={styles.writersHeading}>
+                    <h3>Written by</h3>
+                    <span>THE CREATORS</span>
+                  </div>
+
+                  {writersLoading && (
+                    <p className={styles.writersMessage}>
+                      Discovering the writers...
+                    </p>
+                  )}
+
+                  {writersError && (
+                    <p className={styles.writersMessage}>
+                      {writersError}
+                    </p>
+                  )}
+
+                  {!writersLoading &&
+                    !writersError &&
+                    writers.length === 0 && (
+                      <p className={styles.writersMessage}>
+                        No writing credits available for this anime.
+                      </p>
+                    )}
+
+                  {writers.length > 0 && (
+                    <div className={styles.writersList}>
+                      {writers.map((writer) => (
+                        <Link
+                          href={`/anime/staff/${writer.id}`}
+                          key={`${writer.id}-${writer.role}`}
+                          className={styles.writerCard}
+                        >
+                          {writer.image ? (
+                            <img
+                              src={writer.image}
+                              alt={writer.name}
+                              className={styles.writerImage}
+                            />
+                          ) : (
+                            <div
+                              className={styles.writerImageFallback}
+                            >
+                              {writer.name.charAt(0)}
+                            </div>
+                          )}
+
+                          <div className={styles.writerInfo}>
+                            <span className={styles.writerName}>
+                              {writer.name}
+                            </span>
+
+                            <span className={styles.writerRole}>
+                              {writer.role}
+                            </span>
+                          </div>
+
+                          <span className={styles.writerArrow}>
+                            ↗
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 <h3>Where to watch</h3>
                 <p className={styles.muted}>
